@@ -1,0 +1,40 @@
+version: 2
+
+# Security fixes only: this repository is rarely worked on. A limit of zero stops
+# routine updates and leaves security updates on. To turn routine updates on, remove the limit and
+# add a cooldown.
+#
+# Each ecosystem's fixes arrive in one pull request, so they don't collide in the lockfile.
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 0
+    groups:
+      npm-security:
+        applies-to: security-updates
+        patterns: ['*']
+
+  - package-ecosystem: cargo
+    directory: /dialer
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 0
+    groups:
+      cargo-security:
+        applies-to: security-updates
+        patterns: ['*']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 0
+    groups:
+      actions-security:
+        applies-to: security-updates
+        patterns: ['*']
